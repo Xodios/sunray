@@ -1,0 +1,13 @@
+{%- comment -%} Sépare les événements à venir et passés (date du jour à Nice). {%- endcomment -%}
+{%- assign aujourdhui = site.time | date: "%Y%m%d" | plus: 0 -%}
+{%- assign tous = site.evenements | sort: "date" -%}
+{%- assign a_venir = "" | split: "" -%}
+{%- assign passes = "" | split: "" -%}
+{%- for e in tous -%}
+  {%- assign jour = e.date | date: "%Y%m%d" | plus: 0 -%}
+  {%- if jour >= aujourdhui -%}
+    {%- assign a_venir = a_venir | push: e -%}
+  {%- else -%}
+    {%- assign passes = passes | unshift: e -%}
+  {%- endif -%}
+{%- endfor -%}

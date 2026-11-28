@@ -17,6 +17,27 @@ There's no build step and nothing to install: open `index.html` in a browser to 
 | `favicon-32.png`, `favicon.ico`, `icon-192.png`, `apple-touch-icon.png` | Browser-tab and phone home-screen icons, made from the logo |
 | `assets/fonts/` | Lexend, plus Readex Pro for Arabic, stored with the site (no Google Fonts, so no tracking) |
 
+## Events (admin area)
+
+Two admins can publish events (title, date, time, place, summary, photos, description) from a simple online form, without touching the code. Events are in French only. The next 3 upcoming events appear on the home page, and all events, upcoming and past, are on `evenements.html`. The English and Arabic pages link to it.
+
+How it works: the form is **Pages CMS** (free). Each event is saved as a small file in `_evenements/`, photos go to `assets/evenements/`, and GitHub rebuilds the site in a minute or two. Photos are automatically resized to 1600 px when the site is published, and the site is also rebuilt every night so past events move to "Événements passés".
+
+### One-time setup
+1. **Upload everything**, including the hidden items `.github/` and `.pages.yml`. On a Mac, press **Cmd + Shift + .** in Finder to show hidden files before dragging them into GitHub.
+2. In the repository: **Settings → Pages → Build and deployment → Source: GitHub Actions**. (The publishing workflow is `.github/workflows/publier-le-site.yml`; it assumes your branch is called `main`.)
+3. Go to **app.pagescms.org**, sign in with GitHub, allow Pages CMS to access the repository, and open it. An "Événements" menu appears.
+4. Invite the second admin by email from Pages CMS (no GitHub account needed for them).
+
+### Guide pour les administratrices
+1. Aller sur **app.pagescms.org** et se connecter.
+2. Cliquer sur **Événements → Ajouter**.
+3. Remplir : titre, date, horaire, lieu, un résumé d'une ou deux phrases, la photo principale, d'autres photos si besoin, et la description.
+4. Cliquer sur **Enregistrer**. L'événement apparaît sur le site 1 à 2 minutes plus tard.
+5. Pour garder un événement en brouillon, décocher **Visible sur le site**. Pour le modifier ou le supprimer, l'ouvrir dans la liste.
+
+Note: `index.html` and `evenements.html` are now completed by GitHub when the site is published, so when you open them directly from the folder on your computer you'll see some code at the top. Online, they display normally.
+
 ## Changing the text
 
 Each language has its own page, so a change in French also has to be made in `en/index.html` and `ar/index.html`.

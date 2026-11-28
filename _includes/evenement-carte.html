@@ -1,0 +1,18 @@
+{%- assign e = include.e -%}
+<a class="event-card" href="evenements.html#evt-{{ e.date | date: '%Y-%m-%d' }}-{{ e.title | slugify }}">
+  {%- if e.image != blank %}
+  <img class="event-card-img" src="{{ e.image | remove_first: '/' }}" alt="" width="800" height="500" loading="lazy" decoding="async">
+  {%- else %}
+  <span class="event-card-img event-card-noimg" aria-hidden="true"><svg><use href="#i-sun"/></svg></span>
+  {%- endif %}
+  <span class="event-card-body">
+    <span class="event-date"><time datetime="{{ e.date | date: '%Y-%m-%d' }}">{% include date-fr.html date=e.date %}</time>{% if e.heure != blank %}, {{ e.heure }}{% endif %}</span>
+    <span class="event-card-title">{{ e.title }}</span>
+    {%- if e.lieu != blank %}
+    <span class="event-place"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>{{ e.lieu }}</span>
+    {%- endif %}
+    {%- if e.resume != blank %}
+    <span class="event-summary">{{ e.resume }}</span>
+    {%- endif %}
+  </span>
+</a>

@@ -1,3 +1,6 @@
+---
+# Cette page affiche les prochains événements : elle est complétée par GitHub lors de la publication
+---
 <!doctype html>
 <html lang="fr" dir="ltr" class="no-js">
 <head>
@@ -91,6 +94,7 @@
         <ul>
           <li><a href="#pour-qui">Pour qui&nbsp;?</a></li>
           <li><a href="#actions">Nos actions</a></li>
+          <li><a href="evenements.html">Événements</a></li>
           <li><a href="#association">L’association</a></li>
           <li><a href="#agir">Partenaires</a></li>
           <li><a href="#contact">Contact</a></li>
@@ -276,6 +280,24 @@
       </div>
     </section>
 
+    <!-- Prochains événements (ajoutés depuis l'espace d'administration) -->
+    {%- include evenements-tri.html %}
+    {%- if a_venir.size > 0 %}
+    <section id="evenements" class="section events-home" aria-labelledby="events-title">
+      <div class="container">
+        <div class="section-head events-head">
+          <h2 id="events-title">Prochains événements</h2>
+          <a class="events-all" href="evenements.html">Voir tous les événements</a>
+        </div>
+        <div class="event-grid">
+          {%- for e in a_venir limit: 3 %}
+          {% include evenement-carte.html e=e %}
+          {%- endfor %}
+        </div>
+      </div>
+    </section>
+    {%- endif %}
+
     <!-- Comment ça se passe -->
     <section id="demarche" class="section steps-section" aria-labelledby="steps-title">
       <div class="container">
@@ -446,6 +468,7 @@
         <ul>
           <li><a href="#pour-qui">Pour qui&nbsp;?</a></li>
           <li><a href="#actions">Nos actions</a></li>
+          <li><a href="evenements.html">Événements</a></li>
           <li><a href="#demarche">Comment ça se passe</a></li>
           <li><a href="#association">L’association</a></li>
           <li><a href="#agir">Partenaires</a></li>

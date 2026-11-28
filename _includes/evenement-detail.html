@@ -1,0 +1,21 @@
+{%- assign e = include.e -%}
+<article class="event-detail{% if include.passe %} is-past{% endif %}" id="evt-{{ e.date | date: '%Y-%m-%d' }}-{{ e.title | slugify }}">
+  {%- if e.image != blank %}
+  <img class="event-detail-img" src="{{ e.image | remove_first: '/' }}" alt="" width="800" height="500" loading="lazy" decoding="async">
+  {%- endif %}
+  <div class="event-detail-text">
+    <p class="event-date"><time datetime="{{ e.date | date: '%Y-%m-%d' }}">{% include date-fr.html date=e.date %}</time>{% if e.heure != blank %}, {{ e.heure }}{% endif %}</p>
+    <h3>{{ e.title }}</h3>
+    {%- if e.lieu != blank %}
+    <p class="event-place"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>{{ e.lieu }}</p>
+    {%- endif %}
+    <div class="event-text">{{ e.content | markdownify }}</div>
+    {%- if e.photos != blank and e.photos.size > 0 %}
+    <ul class="event-gallery">
+      {%- for photo in e.photos %}
+      <li><a href="{{ photo | remove_first: '/' }}" target="_blank" rel="noopener"><img src="{{ photo | remove_first: '/' }}" alt="Photo {{ forloop.index }} : {{ e.title }}" loading="lazy" decoding="async"></a></li>
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+  </div>
+</article>

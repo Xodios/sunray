@@ -1,0 +1,12 @@
+# Configuration du site (lue par GitHub lors de la publication)
+title: SunRay
+lang: fr
+timezone: Europe/Paris
+
+# Les événements ajoutés depuis l'espace d'administration (dossier _evenements)
+collections:
+  evenements:
+    output: false
+
+exclude:
+  - README.md

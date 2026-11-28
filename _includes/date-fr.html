@@ -1,0 +1,7 @@
+{%- assign jours = "lundi,mardi,mercredi,jeudi,vendredi,samedi,dimanche" | split: "," -%}
+{%- assign mois = "janvier,février,mars,avril,mai,juin,juillet,août,septembre,octobre,novembre,décembre" | split: "," -%}
+{%- assign j = include.date | date: "%u" | minus: 1 -%}
+{%- assign m = include.date | date: "%-m" | minus: 1 -%}
+{%- assign d = include.date | date: "%-d" -%}
+{%- if d == "1" %}{% assign d = "1er" %}{% endif -%}
+{{- jours[j] }} {{ d }} {{ mois[m] }} {{ include.date | date: "%Y" -}}
